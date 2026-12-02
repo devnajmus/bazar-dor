@@ -101,6 +101,9 @@ footer { margin-top: 2rem; padding-block: 1.35rem; background: var(--surface); c
 .profile-info dt { color: var(--muted); font-size: .85rem; }
 .profile-info dd { font-weight: 700; }
 .profile-info + .primary { margin-top: 1rem; }
+.profile-providers { margin-top: 1rem; }
+.profile-providers h2 { margin-bottom: .4rem; font-weight: 750; }
+.profile-providers .social-row { flex-wrap: wrap; }
 .detail-summary { margin-top: .75rem; }
 .detail-title { display: flex; align-items: flex-start; gap: .8rem; }
 .detail-title .product-icon { flex-shrink: 0; }
