@@ -7,11 +7,8 @@ import { AccountNav, CategoryNav } from "./site-nav";
 const date = new Intl.DateTimeFormat("bn-BD", { dateStyle: "full", timeZone: "Asia/Dhaka" });
 
 async function Categories() {
-  try {
-    return <CategoryNav categories={await getCategories()} />;
-  } catch {
-    return null;
-  }
+  const categories = await getCategories().catch(() => []);
+  return categories.length ? <CategoryNav categories={categories} /> : null;
 }
 
 async function PriceTicker() {

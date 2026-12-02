@@ -1,26 +1,44 @@
 # বাজার দর · Bazar Dor
 
-বাংলাদেশের নিত্যপ্রয়োজনীয় পণ্যের দাম ও দৈনিক পরিবর্তন দেখার ওয়েব অ্যাপ।
+বাংলাদেশের নিত্যপ্রয়োজনীয় পণ্যের দাম এক নজরে। পণ্য ও ক্যাটাগরি ব্রাউজ করুন, দাম ওঠানামা দেখুন এবং অ্যাকাউন্টে সাইন ইন করে বাজারভিত্তিক দাম তুলনা করুন।
+
+## ফিচার
+
+- প্রতিদিনের বাজারদর, বাংলা সংখ্যায় দাম ও পরিবর্তনের হার
+- দাম সবচেয়ে বেশি বেড়েছে এবং কমেছে এমন ছয়টি করে পণ্য
+- ক্যাটাগরি অনুযায়ী পণ্য এবং দামের সংখ্যাগত ক্রমে সাজানো
+- সুরক্ষিত পণ্যের বিস্তারিত পেজে বাজারভিত্তিক সর্বনিম্ন, সর্বোচ্চ ও গড় দাম
+- Better Auth দিয়ে ইমেইল ও পাসওয়ার্ড, Google ও GitHub সাইন ইন
+- ব্যক্তিগত প্রোফাইল ও প্রদর্শিত নাম আপডেট
+- মোবাইল, ট্যাবলেট ও ডেস্কটপ লেআউট, লোডিং skeleton ও বাংলা 404
 
 ## প্রযুক্তি
 
-Next.js App Router, TypeScript এবং Tailwind CSS।
-
-## হোমপেজ
-
-- অ্যাসাইনমেন্ট API থেকে পণ্যের তালিকা ও দাম
-- মূল API ব্যর্থ হলে বিকল্প API
-- বাংলা সংখ্যায় পণ্যের দাম ও দৈনিক পরিবর্তন
-- সর্বোচ্চ ছয়টি দাম বেড়েছে এবং ছয়টি দাম কমেছে এমন পণ্যের তালিকা
-- চলমান দামের টিকার এবং মোবাইল, ট্যাবলেট ও ডেস্কটপের জন্য গ্রিড
+Next.js App Router, React, TypeScript, Tailwind CSS, daisyUI, Better Auth, SQLite, PostgreSQL এবং React Hot Toast।
 
 ## লোকাল সেটআপ
 
+Node.js 24 বা নতুন সংস্করণ ব্যবহার করুন।
+
 ```sh
 npm ci
+node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"
+```
+
+`.env.example` থেকে `.env.local` তৈরি করুন। তৈরি করা মানটি `BETTER_AUTH_SECRET`-এ বসান। লোকাল SQLite-এর জন্য `DATABASE_URL` খালি রাখুন। এরপর চালান:
+
+```sh
+npm run db:migrate
 npm run dev
 ```
 
-ব্রাউজারে [localhost:3000](http://localhost:3000) খুলুন।
+[localhost:3000](http://localhost:3000)-এ অ্যাপ খুলুন।
 
-অ্যাসাইনমেন্টের লোগো, ব্যানার ও API [Programming Hero-এর রেফারেন্স রিপোজিটরি](https://github.com/ProgrammingHero1/B14-A7-Bazar-Dor) থেকে নেওয়া হয়েছে।
+## Production
+
+1. Vercel-এর Node.js 24 runtime ব্যবহার করুন এবং production PostgreSQL database যুক্ত করুন।
+2. Environment Variables-এ `DATABASE_URL`, `BETTER_AUTH_SECRET` এবং `BETTER_AUTH_URL` সেট করুন। শেষটির মান হবে production-এর HTTPS origin। নতুন production secret তৈরি করুন।
+3. Production database-এর connection string ব্যবহার করে একবার `npm run db:migrate` চালান। এরপর production deploy করুন।
+4. Google ও GitHub অ্যাপের callback URL হিসেবে যথাক্রমে `<origin>/api/auth/callback/google` এবং `<origin>/api/auth/callback/github` যোগ করুন। প্রতিটি provider-এর client ID ও secret Vercel-এ যোগ করে redeploy করুন।
+
+[Programming Hero-এর রেফারেন্স](https://github.com/ProgrammingHero1/B14-A7-Bazar-Dor) থেকে ডিজাইন, ছবি ও পণ্যের API নেওয়া হয়েছে।

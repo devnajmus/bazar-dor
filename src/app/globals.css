@@ -20,7 +20,7 @@ body {
   margin: 0;
   background: var(--page);
   color: var(--ink);
-  font: 1rem/1.6 "Noto Sans Bengali", "Nirmala UI", sans-serif;
+  font: 1rem/1.6 "Noto Sans Bengali Variable", "Nirmala UI", sans-serif;
 }
 main { flex: 1; }
 button, select { cursor: pointer; }

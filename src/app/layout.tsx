@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import Notifications from "./notifications";
 import SiteHeader from "./site-header";
+import "@fontsource-variable/noto-sans-bengali";
 import "./globals.css";
 
 export const metadata: Metadata = {
