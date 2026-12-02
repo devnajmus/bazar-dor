@@ -2,6 +2,8 @@
 
 বাংলাদেশের নিত্যপ্রয়োজনীয় পণ্যের দাম এক নজরে। পণ্য ও ক্যাটাগরি ব্রাউজ করুন, দাম ওঠানামা দেখুন এবং অ্যাকাউন্টে সাইন ইন করে বাজারভিত্তিক দাম তুলনা করুন।
 
+[লাইভ সাইট](https://bazar-dor-five-mu.vercel.app)
+
 ## ফিচার
 
 - প্রতিদিনের বাজারদর, বাংলা সংখ্যায় দাম ও পরিবর্তনের হার
@@ -38,7 +40,7 @@ npm run dev
 
 1. Vercel-এর Node.js 24 runtime ব্যবহার করুন এবং production PostgreSQL database যুক্ত করুন।
 2. Environment Variables-এ `DATABASE_URL`, `BETTER_AUTH_SECRET` এবং `BETTER_AUTH_URL` সেট করুন। শেষটির মান হবে production-এর HTTPS origin। নতুন production secret তৈরি করুন।
-3. Production database-এর connection string ব্যবহার করে একবার `npm run db:migrate` চালান। এরপর production deploy করুন।
+3. Production deploy করুন। Vercel-এর build command PostgreSQL schema প্রস্তুত করে। অন্য হোস্টে deploy করলে সেই database-এর connection string দিয়ে `npm run db:migrate` চালান।
 4. Google ও GitHub অ্যাপের callback URL হিসেবে যথাক্রমে `<origin>/api/auth/callback/google` এবং `<origin>/api/auth/callback/github` যোগ করুন। প্রতিটি provider-এর client ID ও secret Vercel-এ যোগ করে redeploy করুন।
 
 [Programming Hero-এর রেফারেন্স](https://github.com/ProgrammingHero1/B14-A7-Bazar-Dor) থেকে ডিজাইন, ছবি ও পণ্যের API নেওয়া হয়েছে।
