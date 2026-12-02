@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
+import Notifications from "./notifications";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -8,5 +10,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return <html lang="bn"><body>{children}</body></html>;
+  return <html lang="bn" data-theme="light"><body><Suspense><Notifications /></Suspense>{children}</body></html>;
 }
