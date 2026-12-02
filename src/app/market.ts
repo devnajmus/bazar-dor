@@ -1,3 +1,5 @@
+import { cache } from "react";
+
 const API_BASES = [
   "https://openapi.programming-hero.com/api/bazardor",
   "https://api.api-store.workers.dev/api/bazardor",
@@ -40,16 +42,16 @@ async function getList<T>(path: string, valid: (item: T) => boolean): Promise<T[
   throw new Error("বাজারের দাম পাওয়া যায়নি।");
 }
 
-export function getProducts(category?: string) {
+export const getProducts = cache(function getProducts(category?: string) {
   return getList<Product>(
     "/products" + (category ? "?category=" + encodeURIComponent(category) : ""),
     (item) => Boolean(item?.slug) && typeof item.today === "number",
   );
-}
+});
 
-export function getCategories() {
+export const getCategories = cache(function getCategories() {
   return getList<Category>("/categories", (item) => Boolean(item?.slug && item.nameBn));
-}
+});
 
 export const number = new Intl.NumberFormat("bn-BD");
 const percent = new Intl.NumberFormat("bn-BD", { minimumFractionDigits: 1 });
