@@ -25,6 +25,7 @@ function createAuth() {
       : new DatabaseSync(process.env.SQLITE_PATH || "bazar-dor.sqlite"),
     baseURL: process.env.BETTER_AUTH_URL ?? "http://localhost:3000",
     secret,
+    account: { encryptOAuthTokens: true },
     emailAndPassword: { enabled: true, autoSignIn: false },
     socialProviders,
   });

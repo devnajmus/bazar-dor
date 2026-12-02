@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Suspense } from "react";
 import Notifications from "./notifications";
 import SiteHeader from "./site-header";
@@ -18,6 +19,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <Suspense><Notifications /></Suspense>
     <SiteHeader />
     {children}
-    <footer><div className="wrap footer-row"><strong>বাজার দর — প্রয়োজনীয় পণ্যের দাম এক নজরে।</strong><span>সকল দাম সম্ভাব্য; বাজার অবস্থার ওপর নির্ভর করে পরিবর্তিত হয়।</span></div></footer>
+    <footer><div className="wrap footer-row"><strong>বাজার দর — প্রয়োজনীয় পণ্যের দাম এক নজরে।</strong><span>সকল দাম সম্ভাব্য; বাজার অবস্থার ওপর নির্ভর করে পরিবর্তিত হয়।</span><Link href="/privacy">গোপনীয়তা</Link></div></footer>
   </body></html>;
 }
