@@ -18,24 +18,37 @@ export type Product = {
   markets: { market: string; division: string; min: number; max: number }[];
 };
 
-export async function getProducts(): Promise<Product[]> {
+export type Category = { slug: string; nameBn: string; icon: string };
+
+async function getList<T>(path: string, valid: (item: T) => boolean): Promise<T[]> {
   for (const base of API_BASES) {
     try {
-      const response = await fetch(base + "/products", {
+      const response = await fetch(base + path, {
         next: { revalidate: 300 },
         signal: AbortSignal.timeout(5000),
       });
       if (!response.ok) continue;
       const payload = await response.json();
-      const products = Array.isArray(payload) ? payload : payload?.data;
-      if (Array.isArray(products) && products.every((item) => item?.slug && typeof item.today === "number")) {
-        return products;
+      const items = Array.isArray(payload) ? payload : payload?.data;
+      if (Array.isArray(items) && items.every(valid)) {
+        return items;
       }
     } catch {
       // Try the next assignment API mirror.
     }
   }
   throw new Error("বাজারের দাম পাওয়া যায়নি।");
+}
+
+export function getProducts(category?: string) {
+  return getList<Product>(
+    "/products" + (category ? "?category=" + encodeURIComponent(category) : ""),
+    (item) => Boolean(item?.slug) && typeof item.today === "number",
+  );
+}
+
+export function getCategories() {
+  return getList<Category>("/categories", (item) => Boolean(item?.slug && item.nameBn));
 }
 
 export const number = new Intl.NumberFormat("bn-BD");
